@@ -1,5 +1,3 @@
-
-```markdown
 # Quetta City Routing Algorithms Project
 
 I made this project because I wanted to understand how different graph algorithms work on real map data and I used the map of Quetta city and I created nodes and edges from real places like Serena Chowk Meezan Chowk Joint Road Airport Road Sabzal Road Sariab Road Spinny Road BUITEMS and many other places and I used these places to make a small graph and then I applied many different algorithms like BFS DFS Dijkstra Dynamic Routing Vehicle Scheduling TSP and VRP and I generated outputs and charts and I also created CSV files for nodes and edges and I used Python to run everything.
@@ -8,52 +6,36 @@ I made this project because I wanted to understand how different graph algorithm
 
 ## 📍 Project Structure
 
-```
-
 project/
 │── data/
-│   ├── node_names.csv
-│   ├── edges.csv
-│   ├── bfs_output.csv
-│   ├── dfs_output.csv
-│   ├── dijkstra_output.csv
-│   ├── tsp_output.csv
-│   ├── vehicle_scheduling_output.csv
-│   └── dynamic_routing_output.csv
+│ ├── node_names.csv
+│ ├── edges.csv
+│ ├── bfs_output.csv
+│ ├── dfs_output.csv
+│ ├── dijkstra_output.csv
+│ ├── tsp_output.csv
+│ ├── vehicle_scheduling_output.csv
+│ └── dynamic_routing_output.csv
 │
 │── images/
-│   ├── quetta_map.png
-│   ├── bfs_chart.png
-│   ├── dfs_chart.png
-│   ├── dijkstra_chart.png
-│   ├── dynamic_routing_chart.png
-│   ├── tsp_chart.png
-│   ├── vrp_chart.png
-│   └── vehicle_scheduling_chart.png
+│ ├── quetta_map.png
+│ ├── bfs_chart.png
+│ ├── dfs_chart.png
+│ ├── dijkstra_chart.png
+│ ├── dynamic_routing_chart.png
+│ ├── tsp_chart.png
+│ ├── vrp_chart.png
+│ └── vehicle_scheduling_chart.png
 │
 │── algorithms/
-│   ├── bfs.py
-│   ├── dfs.py
-│   ├── dijkstra.py
-│   ├── dynamic_routing.py
-│   ├── vehicle_scheduling.py
-│   └── tsp_vrp.py
+│ ├── bfs.py
+│ ├── dfs.py
+│ ├── dijkstra.py
+│ ├── dynamic_routing.py
+│ ├── vehicle_scheduling.py
+│ └── tsp_vrp.py
 │
 └── main.py
-
-```
-
----
-
-## 🗺️ Quetta Map Preview
-
-(Add your Quetta map image here)
-
-```
-
-![Quetta Map](images/quetta_map.png)
-
-```
 
 ---
 
@@ -61,8 +43,6 @@ project/
 
 ### ✔ node_names.csv  
 This file stores node numbers and real Quetta location names.
-
-```
 
 Node,Name
 0,Serena Hotel Chowk
@@ -76,13 +56,9 @@ Node,Name
 8,Spinny Road
 9,BUITEMS Takatu Campus
 
-```
 
 ### ✔ edges.csv  
 This file stores road distances between locations.
-
-```
-
 From,To,Distance
 0,1,2.1
 0,5,2.8
@@ -99,8 +75,6 @@ From,To,Distance
 6,8,3.3
 3,9,11.8
 1,5,2.0
-
-```
 
 ---
 
@@ -119,51 +93,6 @@ I used 6 main algorithms in this project and I generated CSV results and charts 
 
 ---
 
-# 📊 Outputs & Charts
-
-You can preview your images by uploading them inside `images/` folder.
-
-## BFS Output  
-```
-
-![BFS Chart](images/bfs_chart.png)
-
-```
-
-## DFS Output
-```
-
-![DFS Chart](images/dfs_chart.png)
-
-```
-
-## Dijkstra Shortest Paths  
-```
-
-![Dijkstra Chart](images/dijkstra_chart.png)
-
-```
-
-## Dynamic Routing  
-```
-
-![Dynamic Routing](images/dynamic_routing_chart.png)
-
-```
-
-## Vehicle Scheduling  
-```
-
-![Vehicle Scheduling](images/vehicle_scheduling_chart.png)
-
-```
-
-## TSP & VRP Results  
-```
-
-![TSP VRP](images/tsp_chart.png)
-
-```
 
 ---
 
@@ -183,11 +112,7 @@ I wrote all complexity in very easy words so I can understand it later.
 
 # 🖥️ How to Run
 
-```
 
-python main.py
-
-```
 
 This will:
 
@@ -223,3 +148,6 @@ If you want to ask anything you can message me on GitHub.
 # ⭐ If You Like This Work
 
 Please give a **star** ⭐ to my repository.
+
+
+

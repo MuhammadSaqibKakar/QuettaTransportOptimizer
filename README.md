@@ -1,153 +1,94 @@
-# Quetta City Routing Algorithms Project
+# Quetta Transport Optimizer
 
-I made this project because I wanted to understand how different graph algorithms work on real map data and I used the map of Quetta city and I created nodes and edges from real places like Serena Chowk Meezan Chowk Joint Road Airport Road Sabzal Road Sariab Road Spinny Road BUITEMS and many other places and I used these places to make a small graph and then I applied many different algorithms like BFS DFS Dijkstra Dynamic Routing Vehicle Scheduling TSP and VRP and I generated outputs and charts and I also created CSV files for nodes and edges and I used Python to run everything.
+A Python graph-algorithms project that models a small **Quetta-inspired transport network** and compares routing and traversal techniques across named city locations.
 
----
+The project demonstrates how classical graph algorithms can be applied to transportation problems such as shortest-path discovery, route traversal, dynamic routing, vehicle scheduling, and multi-stop optimization.
 
-## 📍 Project Structure
+## ✨ Highlights
 
-project/
-│── data/
-│ ├── node_names.csv
-│ ├── edges.csv
-│ ├── bfs_output.csv
-│ ├── dfs_output.csv
-│ ├── dijkstra_output.csv
-│ ├── tsp_output.csv
-│ ├── vehicle_scheduling_output.csv
-│ └── dynamic_routing_output.csv
-│
-│── images/
-│ ├── quetta_map.png
-│ ├── bfs_chart.png
-│ ├── dfs_chart.png
-│ ├── dijkstra_chart.png
-│ ├── dynamic_routing_chart.png
-│ ├── tsp_chart.png
-│ ├── vrp_chart.png
-│ └── vehicle_scheduling_chart.png
-│
-│── algorithms/
-│ ├── bfs.py
-│ ├── dfs.py
-│ ├── dijkstra.py
-│ ├── dynamic_routing.py
-│ ├── vehicle_scheduling.py
-│ └── tsp_vrp.py
-│
+- Models locations as graph nodes and road connections as weighted edges
+- Uses CSV files for reproducible input and generated results
+- Produces visual outputs for algorithm comparison
+- Covers both graph traversal and optimization problems
+- Uses recognizable Quetta locations to make the examples easier to understand
+
+## 🧠 Algorithms Implemented
+
+| Algorithm | Purpose |
+| --- | --- |
+| **BFS** | Breadth-first traversal of the road network |
+| **DFS** | Depth-first traversal of the network |
+| **Dijkstra** | Weighted shortest-path calculation |
+| **Dynamic Routing** | Recalculates routes as edge/traffic weights change |
+| **Vehicle Scheduling** | Assigns transport resources across routes |
+| **TSP / VRP** | Explores efficient multi-stop visiting and routing order |
+
+## 📁 Project Structure
+
+```text
+.
+├── algorithms/
+│   ├── bfs.py
+│   ├── dfs.py
+│   ├── dijkstra.py
+│   ├── dynamic_routing.py
+│   ├── vehicle_scheduling.py
+│   └── tsp_vrp.py
+├── data/
+│   ├── node_names.csv
+│   ├── edges.csv
+│   └── generated algorithm outputs
+├── images/
+│   └── maps and algorithm charts
 └── main.py
+```
+
+## 📍 Example Network Locations
+
+The sample dataset includes locations such as:
+
+- Serena Hotel Chowk
+- Meezan Chowk / Jinnah Road
+- Airport Road
+- Samungli Road
+- Joint Road
+- Sabzal Road
+- Sariab Road
+- Spinny Road
+- BUITEMS Takatu Campus
+
+## ⏱️ Complexity Overview
+
+- **BFS:** `O(V + E)`
+- **DFS:** `O(V + E)`
+- **Dijkstra:** `O((V + E) log V)` with a priority queue
+- **Dynamic routing:** depends on how many route recalculations are performed
+- **TSP exact approaches:** factorial growth in the general case
+- **Approximate/heuristic routing:** substantially faster for larger inputs
+
+## ▶️ Running the Project
+
+Clone the repository and run the main entry point with Python:
+
+```bash
+python main.py
+```
+
+The project reads the graph input files, runs the implemented algorithms, and generates result data and visualizations in the project folders.
+
+## 🎯 What This Project Demonstrates
+
+- Graph modeling with real-world-style location data
+- Algorithm comparison and complexity analysis
+- Weighted shortest-path calculation
+- Routing optimization concepts
+- CSV-based data processing
+- Programmatic chart/result generation
+
+## 🛠️ Tech
+
+**Python · Graph Algorithms · CSV · Data Visualization · Routing Optimization**
 
 ---
 
-## 📂 Input Data (CSV Files)
-
-### ✔ node_names.csv  
-This file stores node numbers and real Quetta location names.
-
-Node,Name
-0,Serena Hotel Chowk
-1,Meezan Chowk (Jinnah Road)
-2,Abdul Sattar Road
-3,Airport Road (Askari Checkpost)
-4,Samungli Road
-5,Joint Road (KFC Chowk)
-6,Sabzal Road
-7,Sariab Road Junction
-8,Spinny Road
-9,BUITEMS Takatu Campus
-
-
-### ✔ edges.csv  
-This file stores road distances between locations.
-From,To,Distance
-0,1,2.1
-0,5,2.8
-1,2,1.3
-1,4,1.1
-2,3,4.6
-5,3,5.1
-5,7,3.4
-6,7,2.8
-8,7,3.1
-7,9,12.4
-2,5,2.2
-4,5,1.7
-6,8,3.3
-3,9,11.8
-1,5,2.0
-
----
-
-# 📘 Algorithms Implemented
-
-I used 6 main algorithms in this project and I generated CSV results and charts for each algorithm.
-
-| Algorithm | Description |
-|----------|-------------|
-| BFS | Breadth First Search on Quetta map |
-| DFS | Depth First Search traversal |
-| Dijkstra | Shortest path algorithm |
-| Dynamic Routing | Changes path based on traffic weight |
-| Vehicle Scheduling | Assigns vehicles to routes |
-| TSP / VRP | Computes best visiting order of nodes |
-
----
-
-
----
-
-# 🧮 Complexity Analysis (Simple Explanation)
-
-I wrote all complexity in very easy words so I can understand it later.
-
-- **BFS:** O(V + E) because I visit every node and every edge one time.  
-- **DFS:** O(V + E) because I go deep and visit each edge once.  
-- **Dijkstra:** O((V + E) log V) because I use priority queue and update distances.  
-- **Dynamic Routing:** O(R × (V + E) log V) because I run Dijkstra many times.  
-- **Vehicle Scheduling:** O(V log V) because I sort and assign routes.  
-- **TSP Exact:** O(n!) very slow when nodes increase.  
-- **TSP Approx:** O(n²) faster and works for larger problems.  
-
----
-
-# 🖥️ How to Run
-
-
-
-This will:
-
-- load node_names.csv  
-- load edges.csv  
-- run all algorithms  
-- generate csv outputs  
-- generate charts  
-- save everything inside /data and /images folders  
-
----
-
-# ✔ What I Learned
-
-I learned how to:
-
-- load real map data from csv  
-- draw graphs  
-- calculate shortest paths  
-- compare algorithms  
-- generate charts  
-- create empirical results  
-- write a full report in Overleaf  
-
----
-
-# 📬 Contact
-
-If you want to ask anything you can message me on GitHub.
-
----
-
-# ⭐ If You Like This Work
-
-Please give a **star** ⭐ to my repository.
-
-
-
+Built as a practical exploration of graph algorithms and transport-routing problems.
